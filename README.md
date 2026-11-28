@@ -39,6 +39,30 @@ LinguaFlow 是一个 Chrome 扩展与本地语音识别服务。它获取获准�
 
 详细图标操作、缓存说明与故障排查见 [插件使用指南](插件使用指南.md)。仅处理自己拥有或已获授权、且平台允许以此方式获取的音轨。
 
+### 也可以使用终端启动
+
+双击和命令行两种方式都保留，任选一种即可。先在终端进入解压后的项目目录（包含 `service.py` 的文件夹）。
+
+**自动配置环境并启动：** macOS / Linux 运行 `python3 launcher.py`；Windows 运行 `py -3 launcher.py`。它与双击启动使用同一个启动器。
+
+**手动安装与启动（macOS / Linux）：**
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m uvicorn service:app --host 127.0.0.1 --port 8765 --no-access-log
+```
+
+**手动安装与启动（Windows PowerShell）：**
+
+```powershell
+py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m uvicorn service:app --host 127.0.0.1 --port 8765 --no-access-log
+```
+
+以后启动只需运行对应的最后一行；更新依赖时再运行安装命令。无需激活虚拟环境。启动后可打开 <http://127.0.0.1:8765> 检查服务，保留终端窗口，按 `Ctrl+C` 停止。不要与双击启动的服务同时占用 8765 端口。
+
 ## 技术路线与数据去向
 
 ```text
@@ -58,7 +82,7 @@ B 站入口的临时音轨文件在解码后删除，解码样本在本机内存
 默认模型为 `small`，使用 CPU / int8；B 站入口采用 beam size 1。模型可以通过启动服务时的环境变量设置：
 
 ```sh
-MODEL=medium python -m uvicorn service:app --host 127.0.0.1 --port 8765
+MODEL=medium .venv/bin/python -m uvicorn service:app --host 127.0.0.1 --port 8765 --no-access-log
 ```
 
 `MODEL` 也可指定完整的本地 CTranslate2 模型目录。`DEVICE` 和 `PRECISION` 控制运行设备与精度；当前报告主要验证 CPU / int8，未验证本项目 GPU 部署。
