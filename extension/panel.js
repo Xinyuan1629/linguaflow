@@ -10,7 +10,7 @@ function publishSubtitles(rows, language, complete) {
  document.dispatchEvent(new Event("subtitles-updated"));
 }
 async function api(path, body) {
-  const r = await fetch(base+path, body ? {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)} : {cache:'no-store'});
+  const r = await fetch(base+path, body ? {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)} : {cache:'no-store'}).catch(()=>{throw Error('请双击项目中的 Start-LinguaFlow 启动文件，等待服务就绪后重试。')});
   const data = await r.json();
   if (!r.ok) { const e=Error(r.status===404 && path.startsWith('/ai/') ? '本机服务尚未加载 AI 接口，请重启本地服务后重试。' : (data.detail || '请求失败'));e.status=r.status;throw e; }
   return data;
@@ -50,7 +50,7 @@ async function poll() {
       clearInterval(timer);
       if(data.status==='completed') output.textContent='已加载 '+data.segments.length+' 条字幕，可复听或导出。';
     }
-  } catch(e) {if(expected!==revision)return;if(e.status===404){controls(false);clearInterval(timer);}output.textContent=e.message==='Failed to fetch'?'无法连接本机服务，请检查服务是否运行':e.message;}
+  } catch(e) {if(expected!==revision)return;if(e.status===404){controls(false);clearInterval(timer);}output.textContent=e.message==='Failed to fetch'?'本机服务未启动，请双击项目中的 Start-LinguaFlow 启动文件后重试':e.message;}
   finally {busy=false;}
 }
 function resetView() {

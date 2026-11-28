@@ -21,16 +21,16 @@ LinguaFlow 是一个 Chrome 扩展与本地语音识别服务。它获取获准�
 
 ## 安装并启动主流程
 
-需要桌面 Chrome 116+、Python 3.10+。以下命令适用于 macOS / Linux，在项目根目录执行：
+需要桌面 Chrome 116+。首次先从 [Python 官网](https://www.python.org/downloads/) 安装 Python 3.12，使用图形安装器即可。
 
-```sh
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-python -m uvicorn service:app --host 127.0.0.1 --port 8765
-```
+1. 下载本仓库 ZIP 并**完整解压**。
+2. macOS 双击 `Start-LinguaFlow.command`；Windows 双击 `Start-LinguaFlow.bat`。
+3. 首次自动创建环境、安装依赖；成功后自动打开「LinguaFlow 已就绪」页面。
+4. 保留启动窗口，再按下面步骤加载 Chrome 扩展。以后使用只需双击同一个启动文件，不用输入任何命令。
 
-保持该终端运行。激活虚拟环境也会让服务找到其中安装的 `yt-dlp`。打开 [本机接口页面](http://127.0.0.1:8765/docs)，确认有 `/bili-jobs`、`/bili-progress/{request_id}` 和 `/ai/login`。
+启动器会打开终端/命令窗口显示进度，但不需要手动输入命令。需要联网安装依赖和首次下载识别模型。服务绑定本机 127.0.0.1；重复双击会打开已有服务页面，不重复启动。关闭启动窗口会停止服务和正在进行的任务。
+
+若 macOS 不允许执行下载的启动文件，请按系统提供的安全提示处理；本项目尚未提供签名、公证的安装包。Windows 与 macOS 的完整首次安装体验仍需在目标系统验收。Linux 用户可运行 `python3 launcher.py`。
 
 1. 在 Chrome 打开 `chrome://extensions`，启用开发者模式，加载本项目的 `extension/` 文件夹。已安装时点击重新加载。
 2. 打开获准获取音轨的普通 B 站视频页，选好分集，播放一下。

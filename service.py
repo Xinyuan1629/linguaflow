@@ -1,4 +1,5 @@
 import os
+import sys
 import time
 import subprocess
 import tempfile
@@ -9,6 +10,7 @@ from typing import Literal
 
 import numpy as np
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field
 from faster_whisper import WhisperModel
 from starlette.middleware.trustedhost import TrustedHostMiddleware
@@ -150,7 +152,7 @@ def process_bili_video(video, report):
     with tempfile.TemporaryDirectory(prefix="linguaflow-audio-") as directory:
         try:
             completed = subprocess.run([
-                "yt-dlp", "--ignore-config", "--no-playlist", "--no-geo-bypass",
+                sys.executable, "-m", "yt_dlp", "--ignore-config", "--no-playlist", "--no-geo-bypass",
                 "-f", "bestaudio[vcodec=none]", "-o", directory + "/audio.%(ext)s",
                 "--print", "after_move:filepath", "--", url
             ], capture_output=True, text=True, timeout=600)
@@ -167,3 +169,17 @@ def process_bili_video(video, report):
 
 from ai_service import router as ai_router
 app.include_router(ai_router)
+
+
+@app.get('/health')
+def health():
+    return {"service": "linguaflow", "version": "0.1.0"}
+
+
+@app.get('/', response_class=HTMLResponse)
+def welcome():
+    return """<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LinguaFlow 已就绪</title><style>body{font:16px/1.8 system-ui;max-width:640px;margin:10vh auto;padding:24px;color:#173447}h1{font-size:30px}code{background:#edf4f7;padding:4px 8px}</style>
+<h1>LinguaFlow 已就绪</h1><p>本机服务正在运行。请保留启动窗口，然后回到 Chrome 使用插件。</p>
+<ol><li>首次安装：打开 <code>chrome://extensions</code>，启用开发者模式。</li><li>选择「加载已解压的扩展程序」，选取本项目的 <code>extension</code> 文件夹。</li><li>打开获准获取音轨的 B 站视频，播放一下，再点击 LinguaFlow。</li></ol>
+<p>首次识别需要下载模型，等待时间可能较长。关闭侧栏不影响转录；关闭本机服务窗口会停止所有任务。</p><p>下次使用只需双击 Start-LinguaFlow 启动文件，无需输入命令。</p></html>"""
