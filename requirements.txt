@@ -1,0 +1,6 @@
+fastapi
+uvicorn
+faster-whisper>=1.1,<2
+yt-dlp
+
+PyJWT[crypto]>=2.8,<3
