@@ -1,8 +1,26 @@
+# Local Python environments and caches
 .venv/
+venv/
 __pycache__/
-.DS_Store
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Local settings, credentials and logs
 .env
 .env.*
+.linguaflow/
 *.log
+
+# Desktop and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Downloaded media, local runtimes and build output
 downloads/
-dist/
+/runtime/
+/build/
+/dist/*
+!/dist/LinguaFlow-Lite.zip
