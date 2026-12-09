@@ -1,0 +1,34 @@
+name: Test lightweight download
+on: workflow_dispatch
+jobs:
+  smoke:
+    strategy:
+      matrix:
+        os: [macos-14, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python packaging/build_lite.py
+      - shell: pwsh
+        run: |
+          Expand-Archive dist/LinguaFlow-Lite.zip "$env:RUNNER_TEMP/lite"
+          cd "$env:RUNNER_TEMP/lite/LinguaFlow"
+          if ($IsWindows) { .\LinguaFlow.bat } else {
+            chmod +x LinguaFlow.command
+            ./LinguaFlow.command
+          }
+          for ($i=0; $i -lt 120; $i++) {
+            try {
+              if ((Invoke-RestMethod http://127.0.0.1:8765/health).service -eq 'linguaflow') { exit 0 }
+            } catch {}
+            Start-Sleep 1
+          }
+          throw 'Lightweight download did not start'
+      - uses: actions/upload-artifact@v4
+        if: runner.os == 'macOS'
+        with:
+          name: LinguaFlow-Lite
+          path: dist/LinguaFlow-Lite.zip

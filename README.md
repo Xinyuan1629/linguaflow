@@ -19,7 +19,21 @@ LinguaFlow 是一个 Chrome 扩展与本地语音识别服务。它获取获准�
 
 网页浮窗会随页面刷新消失；再次点击生成可恢复有效缓存。缓存的是字幕，不是音频，重复打开不会延长有效期。直播、DRM、多播放器及 iframe 场景不在当前验证范围内。
 
-## 安装并启动主流程
+## 推荐：轻量下载包
+
+[下载轻量版 ZIP（约 38 KB）](https://raw.githubusercontent.com/Xinyuan1629/linguaflow/main/dist/LinguaFlow-Lite.zip)，完整解压到准备长期保留的位置。Mac 双击 `LinguaFlow.command`，Windows 双击 `LinguaFlow.bat`。首次准备环境时请保留窗口。欢迎页打开后，按页面提示在 Chrome 中加载同目录的 `extension` 文件夹。
+
+启动器优先复用个人目录下的 LinguaFlow 环境，也可识别当前项目里的 .venv、完整包内的 runtime 或启动时选中的 Python 环境。缺少依赖时，会使用个人目录下的 `.linguaflow/env`；缺少合适的 Python 时会联网获取运行时。首次识别的模型单独下载。升级时先停止旧服务，再把新包解压到原位置，双击启动并在 Chrome 扩展管理页重新加载。已有模型和共享环境可以继续使用。
+
+维护者运行 `python packaging/build_lite.py` 可生成双平台轻量包。
+
+## 完整免 Python 下载包
+
+拿到对应系统的 LinguaFlow ZIP 后，先完整解压到准备长期保留的位置。macOS 双击 LinguaFlow.command，Windows 双击 LinguaFlow.vbs。欢迎页打开后可关闭，服务在后台运行。在 Chrome 的扩展管理页启用开发者模式，点击「加载已解压的扩展程序」，选择下载包里的 extension 文件夹。首次识别仍需联网下载模型。
+
+维护者在目标系统安装 uv 后运行 `python packaging/build.py`，生成的本机平台 ZIP 位于 dist/。GitHub 的「Download ZIP」下载的是源码。
+
+## 从源码安装并启动
 
 需要桌面 Chrome 116+。首次先从 [Python 官网](https://www.python.org/downloads/) 安装 Python 3.12，使用图形安装器即可。
 

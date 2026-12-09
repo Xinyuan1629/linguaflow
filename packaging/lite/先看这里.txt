@@ -1,0 +1,11 @@
+LinguaFlow 轻量版
+
+1. 先把整个 ZIP 解压到打算长期保留的位置。
+2. Mac 双击 LinguaFlow.command，Windows 双击 LinguaFlow.bat。
+3. 首次准备时保持联网，并保留启动窗口。已有环境会自动复用。
+4. 看到「LinguaFlow 已就绪」后，复制 chrome://extensions 到 Chrome 地址栏。
+5. 打开「开发者模式」，点击「加载已解压的扩展程序」，选择本包的 extension 文件夹。
+6. 打开可使用音轨的 B 站视频，播放一下，点击 LinguaFlow 图标生成字幕。
+   第一次识别还需下载语音模型。字幕出现后，点击时间即可复听。
+
+下次使用时，双击同一启动文件即可。

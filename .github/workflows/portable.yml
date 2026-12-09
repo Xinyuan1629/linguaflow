@@ -1,0 +1,43 @@
+name: Portable downloads
+on: workflow_dispatch
+jobs:
+  build:
+    strategy:
+      matrix:
+        os: [windows-latest, macos-14]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: python packaging/build.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LinguaFlow-${{ runner.os }}
+          path: dist/*.zip
+  smoke:
+    needs: build
+    strategy:
+      matrix:
+        os: [windows-latest, macos-14]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: LinguaFlow-${{ runner.os }}
+      - shell: pwsh
+        run: |
+          Expand-Archive (Get-Item *.zip) .
+          cd LinguaFlow
+          if ($IsWindows) {
+            Start-Process wscript.exe -ArgumentList 'LinguaFlow.vbs'
+          } else {
+            chmod +x LinguaFlow.command runtime/bin/python3
+            ./LinguaFlow.command
+          }
+          for ($i=0; $i -lt 120; $i++) {
+            try {
+              if ((Invoke-RestMethod http://127.0.0.1:8765/health).service -eq 'linguaflow') { exit 0 }
+            } catch {}
+            Start-Sleep 1
+          }
+          throw 'Packaged service did not start'
