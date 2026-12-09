@@ -6,7 +6,7 @@ LinguaFlow 可以给 B 站视频生成原声字幕。想再听一遍某句话，
 
 准备一台装有 Chrome 的电脑（Chrome 116 或更新版本）。下面三种安装方式选一种即可。
 
-### 1. 轻量版 · 第一次用就选这个
+### 轻量版（推荐）
 
 1. [下载 LinguaFlow 轻量版（约 38 KB）](https://raw.githubusercontent.com/Xinyuan1629/linguaflow/main/dist/LinguaFlow-Lite.zip)。把压缩包完整解压到一个以后找得到的文件夹。
 2. 打开解压后的文件夹。Mac 双击 **`LinguaFlow.command`**，Windows 双击 **`LinguaFlow.bat`**。
@@ -14,11 +14,18 @@ LinguaFlow 可以给 B 站视频生成原声字幕。想再听一遍某句话，
 
 38 KB 是启动文件的下载大小。它会尽量使用电脑上已有的软件，缺少的部分会自动下载，占用额外空间。
 
-### 2. 完整版 · 适合已经拿到完整安装包的人
+### 完整版（从零配置环境）
 
-完整版把启动所需的软件放在包里，目前尚未提供公开下载。如果你手上已有对应系统的完整包，把它完整解压，Mac 双击 **`LinguaFlow.command`**，Windows 双击 **`LinguaFlow.vbs`**。看到「LinguaFlow 已就绪」后，继续下面的 Chrome 步骤。
+选自己的电脑下载，完整解压后双击对应文件。
 
-### 3. 源码版 · 给开发者
+| 电脑 | 下载 | 解压后双击 |
+|---|---|---|
+| Mac（M 系列芯片） | [下载 Mac 完整版（约 105 MB）](https://github.com/Xinyuan1629/linguaflow/releases/download/v0.1.0-preview.1/LinguaFlow-Darwin-arm64.zip) | `LinguaFlow.command` |
+| Windows（x64） | [下载 Windows 完整版（约 119 MB）](https://github.com/Xinyuan1629/linguaflow/releases/download/v0.1.0-preview.1/LinguaFlow-Windows-x64.zip) | `LinguaFlow.vbs` |
+
+看到「LinguaFlow 已就绪」后，继续下面的「把 LinguaFlow 加到 Chrome」。当前提供预览版，Mac 版已测试启动和生成字幕，Windows 版尚待实机验证。
+
+### 源码版（给开发者）
 
 <details>
 <summary>展开源码安装和启动命令</summary>
