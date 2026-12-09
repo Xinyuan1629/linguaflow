@@ -1,8 +1,63 @@
 # LinguaFlow · B 站原声字幕与复听
 
-LinguaFlow 是一个 Chrome 扩展与本地语音识别服务。它获取获准使用的 B 站视频独立音轨，在本机生成**与原声相同语言的字幕**，逐批显示到网页浮窗中；点击字幕时间戳即可跳回原句复听。
+LinguaFlow 可以给 B 站视频生成原声字幕。想再听一遍某句话，点字幕旁的时间，视频就会跳回那一句。
 
-目前是可运行的概念验证项目（PoC）。支持可选 AI 逐句翻译，但不承诺实时听写：音轨先完整获取、解码，再进行识别，第一批字幕仍可能等待数十秒。分批显示意味着无需等全部识别完成即可开始复听。
+## 第一次使用
+
+准备一台装有 Chrome 的电脑（Chrome 116 或更新版本）。下面三种安装方式选一种即可。
+
+### 1. 轻量版 · 第一次用就选这个
+
+1. [下载 LinguaFlow 轻量版（约 38 KB）](https://raw.githubusercontent.com/Xinyuan1629/linguaflow/main/dist/LinguaFlow-Lite.zip)。把压缩包完整解压到一个以后找得到的文件夹。
+2. 打开解压后的文件夹。Mac 双击 **`LinguaFlow.command`**，Windows 双击 **`LinguaFlow.bat`**。
+3. 第一次打开时请保持联网，等浏览器显示 **「LinguaFlow 已就绪」**，然后按下方「把 LinguaFlow 加到 Chrome」操作。弹出的窗口会显示进度，无需输入命令。
+
+38 KB 是启动文件的下载大小。它会尽量使用电脑上已有的软件，缺少的部分会自动下载，占用额外空间。
+
+### 2. 完整版 · 适合已经拿到完整安装包的人
+
+完整版把启动所需的软件放在包里，目前尚未提供公开下载。如果你手上已有对应系统的完整包，把它完整解压，Mac 双击 **`LinguaFlow.command`**，Windows 双击 **`LinguaFlow.vbs`**。看到「LinguaFlow 已就绪」后，继续下面的 Chrome 步骤。
+
+### 3. 源码版 · 给开发者
+
+<details>
+<summary>展开源码安装和启动命令</summary>
+
+安装 Python 3.12，下载或克隆本仓库，在包含 `service.py` 的目录打开终端。
+
+macOS / Linux
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m uvicorn service:app --host 127.0.0.1 --port 8765 --no-access-log
+```
+
+Windows PowerShell
+
+```powershell
+py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m uvicorn service:app --host 127.0.0.1 --port 8765 --no-access-log
+```
+
+首次执行以上三行。以后只需执行对应系统的最后一行，并保持终端打开。按 `Ctrl+C` 可停止服务。
+
+也可以双击源码目录里的 `Start-LinguaFlow.command`（Mac）或 `Start-LinguaFlow.bat`（Windows），由脚本创建环境并启动服务。
+
+</details>
+
+## 把 LinguaFlow 加到 Chrome（只做一次）
+
+1. 在 Chrome 地址栏输入 `chrome://extensions`，按回车。
+2. 打开右上角的 **「开发者模式」**，点击 **「加载已解压的扩展程序」**。
+3. 打开刚才解压的 LinguaFlow 文件夹，选中里面名叫 **`extension`** 的文件夹。点击 Chrome 工具栏的拼图图标，找到 LinguaFlow，点旁边的图钉即可固定。
+
+## 生成第一段字幕
+
+打开一个获准使用音轨的 B 站视频，播放一下。点 Chrome 工具栏的 LinguaFlow 图标，再点 **「为当前 B 站视频生成字幕」**。第一次使用还要联网下载语音模型，可能需要等一会儿。第一批字幕出现后，点时间就能复听，后面的字幕会继续显示。
+
+下次重启电脑后，双击原来的启动文件即可。Chrome 会保留已经装好的扩展。遇到问题可查看[插件使用指南](插件使用指南.md)。
 
 ## 当前能做什么
 
@@ -18,64 +73,6 @@ LinguaFlow 是一个 Chrome 扩展与本地语音识别服务。它获取获准�
 | 本地识别 | 音频不上传到云端识别服务；获取音轨、首次下载模型权重仍需联网 |
 
 网页浮窗会随页面刷新消失；再次点击生成可恢复有效缓存。缓存的是字幕，不是音频，重复打开不会延长有效期。直播、DRM、多播放器及 iframe 场景不在当前验证范围内。
-
-## 推荐：轻量下载包
-
-[下载轻量版 ZIP（约 38 KB）](https://raw.githubusercontent.com/Xinyuan1629/linguaflow/main/dist/LinguaFlow-Lite.zip)，完整解压到准备长期保留的位置。Mac 双击 `LinguaFlow.command`，Windows 双击 `LinguaFlow.bat`。首次准备环境时请保留窗口。欢迎页打开后，按页面提示在 Chrome 中加载同目录的 `extension` 文件夹。
-
-启动器优先复用个人目录下的 LinguaFlow 环境，也可识别当前项目里的 .venv、完整包内的 runtime 或启动时选中的 Python 环境。缺少依赖时，会使用个人目录下的 `.linguaflow/env`；缺少合适的 Python 时会联网获取运行时。首次识别的模型单独下载。升级时先停止旧服务，再把新包解压到原位置，双击启动并在 Chrome 扩展管理页重新加载。已有模型和共享环境可以继续使用。
-
-维护者运行 `python packaging/build_lite.py` 可生成双平台轻量包。
-
-## 完整免 Python 下载包
-
-拿到对应系统的 LinguaFlow ZIP 后，先完整解压到准备长期保留的位置。macOS 双击 LinguaFlow.command，Windows 双击 LinguaFlow.vbs。欢迎页打开后可关闭，服务在后台运行。在 Chrome 的扩展管理页启用开发者模式，点击「加载已解压的扩展程序」，选择下载包里的 extension 文件夹。首次识别仍需联网下载模型。
-
-维护者在目标系统安装 uv 后运行 `python packaging/build.py`，生成的本机平台 ZIP 位于 dist/。GitHub 的「Download ZIP」下载的是源码。
-
-## 从源码安装并启动
-
-需要桌面 Chrome 116+。首次先从 [Python 官网](https://www.python.org/downloads/) 安装 Python 3.12，使用图形安装器即可。
-
-1. 下载本仓库 ZIP 并**完整解压**。
-2. macOS 双击 `Start-LinguaFlow.command`；Windows 双击 `Start-LinguaFlow.bat`。
-3. 首次自动创建环境、安装依赖；成功后自动打开「LinguaFlow 已就绪」页面。
-4. 保留启动窗口，再按下面步骤加载 Chrome 扩展。以后使用只需双击同一个启动文件，不用输入任何命令。
-
-启动器会打开终端/命令窗口显示进度，但不需要手动输入命令。需要联网安装依赖和首次下载识别模型。服务绑定本机 127.0.0.1；重复双击会打开已有服务页面，不重复启动。关闭启动窗口会停止服务和正在进行的任务。
-
-若 macOS 不允许执行下载的启动文件，请按系统提供的安全提示处理；本项目尚未提供签名、公证的安装包。Windows 与 macOS 的完整首次安装体验仍需在目标系统验收。Linux 用户可运行 `python3 launcher.py`。
-
-1. 在 Chrome 打开 `chrome://extensions`，启用开发者模式，加载本项目的 `extension/` 文件夹。已安装时点击重新加载。
-2. 打开获准获取音轨的普通 B 站视频页，选好分集，播放一下。
-3. 点击工具栏的 LinguaFlow 图标，选择原声语言，再点“为当前 B 站视频生成字幕”。
-4. 第一批字幕出现后，就可以点击网页浮窗中的秒数复听；后续字幕会继续追加。
-
-详细图标操作、缓存说明与故障排查见 [插件使用指南](插件使用指南.md)。仅处理自己拥有或已获授权、且平台允许以此方式获取的音轨。
-
-### 也可以使用终端启动
-
-双击和命令行两种方式都保留，任选一种即可。先在终端进入解压后的项目目录（包含 `service.py` 的文件夹）。
-
-**自动配置环境并启动：** macOS / Linux 运行 `python3 launcher.py`；Windows 运行 `py -3 launcher.py`。它与双击启动使用同一个启动器。
-
-**手动安装与启动（macOS / Linux）：**
-
-```sh
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python -m uvicorn service:app --host 127.0.0.1 --port 8765 --no-access-log
-```
-
-**手动安装与启动（Windows PowerShell）：**
-
-```powershell
-py -3 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m uvicorn service:app --host 127.0.0.1 --port 8765 --no-access-log
-```
-
-以后启动只需运行对应的最后一行；更新依赖时再运行安装命令。无需激活虚拟环境。启动后可打开 <http://127.0.0.1:8765> 检查服务，保留终端窗口，按 `Ctrl+C` 停止。不要与双击启动的服务同时占用 8765 端口。
 
 ## 技术路线与数据去向
 
